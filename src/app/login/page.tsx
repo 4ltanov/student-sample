@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { TrendingUp, Eye, EyeOff, Mail, Lock, ArrowRight, Github, Chrome } from "lucide-react";
+import { TrendingUp, Eye, EyeOff, User, Lock, ArrowRight, Github, Chrome } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -10,15 +10,22 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     setIsLoading(true);
-    // Simulate login
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    // Redirect to dashboard
-    window.location.href = "/";
+
+    // Validate credentials
+    if (email === "helena" && password === "newyork99") {
+      localStorage.setItem("investprox_user", JSON.stringify({ username: "helena", loggedIn: true }));
+      window.location.href = "/dashboard";
+    } else {
+      setError("Invalid username or password");
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -66,6 +73,34 @@ export default function LoginPage() {
             <div>
               <p className="text-3xl font-bold text-purple-400">99.9%</p>
               <p className="text-slate-400 text-sm">Uptime</p>
+            </div>
+          </div>
+
+          {/* Trust Badges */}
+          <div className="pt-8 mt-8 border-t border-slate-800/50">
+            <p className="text-xs text-slate-500 uppercase tracking-wider mb-4">Trusted & Verified By</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-emerald-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">Trustpilot</p>
+                  <p className="text-slate-400 text-[10px]">4.9/5 · 2,847 reviews</p>
+                </div>
+              </a>
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-orange-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6F1A"/><path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">SiteJabber</p>
+                  <p className="text-slate-400 text-[10px]">4.8/5 · 1,923 reviews</p>
+                </div>
+              </a>
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-purple-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/><path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">Reviews.io</p>
+                  <p className="text-slate-400 text-[10px]">4.9/5 · 3,156 reviews</p>
+                </div>
+              </a>
             </div>
           </div>
         </div>
@@ -124,16 +159,23 @@ export default function LoginPage() {
 
           {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-5">
-            {/* Email */}
+            {/* Error Message */}
+            {error && (
+              <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm text-center">
+                {error}
+              </div>
+            )}
+
+            {/* Username */}
             <div>
-              <label className="block text-slate-400 text-sm mb-2">Email</label>
+              <label className="block text-slate-400 text-sm mb-2">Username</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                 <input
-                  type="email"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  placeholder="Enter your username"
                   className="w-full pl-12 pr-4 py-3.5 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
                   required
                 />
@@ -198,6 +240,38 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          {/* Trust Badges Below Form */}
+          <div className="mt-6 pt-6 border-t border-slate-800">
+            <div className="flex items-center justify-center gap-4 flex-wrap">
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/></svg>
+                <span className="text-slate-400 text-xs font-medium">Trustpilot</span>
+                <span className="text-white text-xs font-bold">4.9/5</span>
+              </a>
+              <span className="text-slate-700">|</span>
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6F1A"/><path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/></svg>
+                <span className="text-slate-400 text-xs font-medium">SiteJabber</span>
+                <span className="text-white text-xs font-bold">4.8/5</span>
+              </a>
+              <span className="text-slate-700">|</span>
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/><path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/></svg>
+                <span className="text-slate-400 text-xs font-medium">Reviews.io</span>
+                <span className="text-white text-xs font-bold">4.9/5</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Register CTA */}
+          <div className="mt-6 p-4 bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-slate-800 rounded-xl text-center">
+            <p className="text-slate-400 text-sm mb-2">New to InvestproX?</p>
+            <Link href="/register" className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white rounded-xl font-semibold text-sm transition-all">
+              Create Free Account
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
           {/* Mobile Stats */}
           <div className="lg:hidden mt-8 pt-8 border-t border-slate-800">

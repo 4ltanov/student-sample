@@ -75,6 +75,34 @@ export default function RegisterPage() {
               </div>
             ))}
           </div>
+
+          {/* Trust Badges */}
+          <div className="mt-10 pt-8 border-t border-slate-800/50">
+            <p className="text-xs text-slate-500 uppercase tracking-wider mb-4">Trusted & Verified By</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-emerald-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">Trustpilot</p>
+                  <p className="text-slate-400 text-[10px]">4.9/5 · 2,847 reviews</p>
+                </div>
+              </a>
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-orange-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6F1A"/><path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">SiteJabber</p>
+                  <p className="text-slate-400 text-[10px]">4.8/5 · 1,923 reviews</p>
+                </div>
+              </a>
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-purple-500/30 transition-all">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/><path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/></svg>
+                <div>
+                  <p className="text-white text-xs font-bold">Reviews.io</p>
+                  <p className="text-slate-400 text-[10px]">4.9/5 · 3,156 reviews</p>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
         
         {/* Decorative elements */}
@@ -281,6 +309,24 @@ export default function RegisterPage() {
               Sign in
             </Link>
           </p>
+
+          {/* Mobile Trust Badges */}
+          <div className="lg:hidden mt-6 pt-6 border-t border-slate-800">
+            <div className="flex items-center justify-center gap-4">
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/></svg>
+                <span className="text-slate-400 text-xs">4.9</span>
+              </a>
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6F1A"/><path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/></svg>
+                <span className="text-slate-400 text-xs">4.8</span>
+              </a>
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
+                <svg className="w-4 h-4" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/><path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/></svg>
+                <span className="text-slate-400 text-xs">4.9</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Dashboard", icon: LayoutDashboard, href: "/" },
+  { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
   { name: "Trading", icon: TrendingUp, href: "/trading" },
   { name: "AI Bots", icon: Bot, href: "/plans" },
   { name: "Live Trades", icon: Activity, href: "/live-trades" },
@@ -65,7 +65,7 @@ export default function Sidebar({ isOpen = true, onClose }: SidebarProps) {
       {/* Logo */}
       <div className="p-6 border-b border-slate-800">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/dashboard" className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-xl flex items-center justify-center">
               <TrendingUp className="w-6 h-6 text-slate-900" />
             </div>

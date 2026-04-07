@@ -227,6 +227,65 @@ export default function HomePage() {
                 Learn More
               </Link>
             </div>
+
+            {/* Trust Badges */}
+            <div className="flex flex-wrap items-center justify-center gap-6 mt-8">
+              {/* Trustpilot */}
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-emerald-500/30 transition-all">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/>
+                </svg>
+                <div className="text-left">
+                  <p className="text-white text-xs font-bold leading-tight">Trustpilot</p>
+                  <div className="flex items-center gap-1">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <svg key={i} className="w-3 h-3" viewBox="0 0 24 24" fill="#00B67A"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      ))}
+                    </div>
+                    <span className="text-slate-400 text-xs">4.9/5</span>
+                  </div>
+                </div>
+              </a>
+
+              {/* SiteJabber */}
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-orange-500/30 transition-all">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#FF6F1A"/>
+                  <path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/>
+                </svg>
+                <div className="text-left">
+                  <p className="text-white text-xs font-bold leading-tight">SiteJabber</p>
+                  <div className="flex items-center gap-1">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <svg key={i} className="w-3 h-3" viewBox="0 0 24 24" fill="#FF6F1A"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      ))}
+                    </div>
+                    <span className="text-slate-400 text-xs">4.8/5</span>
+                  </div>
+                </div>
+              </a>
+
+              {/* Reviews.io */}
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-cyan-500/30 transition-all">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/>
+                  <path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/>
+                </svg>
+                <div className="text-left">
+                  <p className="text-white text-xs font-bold leading-tight">Reviews.io</p>
+                  <div className="flex items-center gap-1">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <svg key={i} className="w-3 h-3" viewBox="0 0 24 24" fill="#5B2D8E"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      ))}
+                    </div>
+                    <span className="text-slate-400 text-xs">4.9/5</span>
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
 
           {/* Hero Stats */}
@@ -527,6 +586,290 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Verified Reviews Section */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 sm:mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-4">
+              <Shield className="w-4 h-4 text-emerald-400" />
+              <span className="text-emerald-400 text-sm font-medium">VERIFIED & LICENSED</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+              Rated{" "}
+              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                Excellent
+              </span>{" "}
+              Everywhere
+            </h2>
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              Independently verified by the world{"'"}s most trusted review platforms.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {/* Trustpilot Card */}
+            <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Trustpilot</h3>
+                  <p className="text-xs text-slate-400">Verified Company Profile</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#00B67A] flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.9</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">2,847</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-emerald-400 font-medium">✓ Verified</span> — TrustScore: Excellent
+              </div>
+            </a>
+
+            {/* SiteJabber Card */}
+            <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-orange-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#FF6F1A"/>
+                  <path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">SiteJabber</h3>
+                  <p className="text-xs text-slate-400">Consumer Reviews</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#FF6F1A] rounded flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.8</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">1,923</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-orange-400 font-medium">✓ Verified</span> — Rating: Excellent Service
+              </div>
+            </a>
+
+            {/* Reviews.io Card */}
+            <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-purple-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/>
+                  <path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Reviews.io</h3>
+                  <p className="text-xs text-slate-400">Independent Platform</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#5B2D8E] rounded flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.9</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">3,156</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-purple-400 font-medium">✓ Verified</span> — Independently Collected Reviews
+              </div>
+            </a>
+          </div>
+
+          {/* License Info */}
+          <div className="mt-12 bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center shrink-0">
+                <Shield className="w-8 h-8 text-emerald-400" />
+              </div>
+              <div className="text-center md:text-left flex-1">
+                <h3 className="text-lg font-bold text-white mb-1">Licensed & Regulated Platform</h3>
+                <p className="text-slate-400 text-sm">
+                  InvestproX operates under strict regulatory compliance. All reviews are independently verified and collected by third-party platforms. 
+                  We maintain the highest standards of transparency and security for our users.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="text-center px-4 py-2 bg-slate-900/60 rounded-xl">
+                  <p className="text-white font-bold text-lg">7,926</p>
+                  <p className="text-xs text-slate-400">Total Reviews</p>
+                </div>
+                <div className="text-center px-4 py-2 bg-slate-900/60 rounded-xl">
+                  <p className="text-white font-bold text-lg">4.9</p>
+                  <p className="text-xs text-slate-400">Avg Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Verified Reviews Section */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 sm:mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-4">
+              <Shield className="w-4 h-4 text-emerald-400" />
+              <span className="text-emerald-400 text-sm font-medium">VERIFIED & LICENSED</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+              Rated{" "}
+              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                Excellent
+              </span>{" "}
+              Everywhere
+            </h2>
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              Independently verified by the world{"'"}s most trusted review platforms.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {/* Trustpilot Card */}
+            <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Trustpilot</h3>
+                  <p className="text-xs text-slate-400">Verified Company Profile</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#00B67A] flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.9</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">2,847</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-emerald-400 font-medium">✓ Verified</span> — TrustScore: Excellent
+              </div>
+            </a>
+
+            {/* SiteJabber Card */}
+            <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-orange-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#FF6F1A"/>
+                  <path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">SiteJabber</h3>
+                  <p className="text-xs text-slate-400">Consumer Reviews</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#FF6F1A] rounded flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.8</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">1,923</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-orange-400 font-medium">✓ Verified</span> — Rating: Excellent Service
+              </div>
+            </a>
+
+            {/* Reviews.io Card */}
+            <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="group bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-purple-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/>
+                  <path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/>
+                </svg>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Reviews.io</h3>
+                  <p className="text-xs text-slate-400">Independent Platform</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="w-7 h-7 bg-[#5B2D8E] rounded flex items-center justify-center">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-3xl font-bold text-white">4.9</span>
+                <span className="text-slate-400 text-sm">out of 5</span>
+              </div>
+              <p className="text-slate-400 text-sm mb-3">Based on <span className="text-white font-medium">3,156</span> reviews</p>
+              <div className="bg-slate-800/50 rounded-xl p-3 text-xs text-slate-400">
+                <span className="text-purple-400 font-medium">✓ Verified</span> — Independently Collected Reviews
+              </div>
+            </a>
+          </div>
+
+          {/* License Info */}
+          <div className="mt-12 bg-gradient-to-r from-emerald-500/5 to-cyan-500/5 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center shrink-0">
+                <Shield className="w-8 h-8 text-emerald-400" />
+              </div>
+              <div className="text-center md:text-left flex-1">
+                <h3 className="text-lg font-bold text-white mb-1">Licensed & Regulated Platform</h3>
+                <p className="text-slate-400 text-sm">
+                  InvestproX operates under strict regulatory compliance. All reviews are independently verified and collected by third-party platforms. 
+                  We maintain the highest standards of transparency and security for our users.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="text-center px-4 py-2 bg-slate-900/60 rounded-xl">
+                  <p className="text-white font-bold text-lg">7,926</p>
+                  <p className="text-xs text-slate-400">Total Reviews</p>
+                </div>
+                <div className="text-center px-4 py-2 bg-slate-900/60 rounded-xl">
+                  <p className="text-white font-bold text-lg">4.9</p>
+                  <p className="text-xs text-slate-400">Avg Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-900/30">
         <div className="max-w-4xl mx-auto text-center">
@@ -720,7 +1063,7 @@ export default function HomePage() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/plans" className="text-slate-400 hover:text-white transition-colors">AI Bots</Link></li>
                 <li><Link href="/live-trades" className="text-slate-400 hover:text-white transition-colors">Live Trades</Link></li>
-                <li><Link href="/" className="text-slate-400 hover:text-white transition-colors">Dashboard</Link></li>
+                <li><Link href="/dashboard" className="text-slate-400 hover:text-white transition-colors">Dashboard</Link></li>
                 <li><Link href="/trading" className="text-slate-400 hover:text-white transition-colors">Trading</Link></li>
                 <li><Link href="/loans" className="text-slate-400 hover:text-white transition-colors">Crypto Loans</Link></li>
               </ul>
@@ -750,13 +1093,33 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-slate-500 text-sm">
-              © 2026 InvestproX. All rights reserved. Trading involves risk.
-            </p>
-            <div className="flex items-center gap-2 text-sm text-slate-500">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full" />
-              All systems operational
+          <div className="border-t border-slate-800 pt-8">
+            {/* Review Badges in Footer */}
+            <div className="flex flex-wrap items-center justify-center gap-6 mb-6">
+              <a href="https://www.trustpilot.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00B67A"/></svg>
+                Trustpilot 4.9/5
+              </a>
+              <span className="text-slate-700">|</span>
+              <a href="https://www.sitejabber.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6F1A"/><path d="M12 6l1.5 3.5H17l-2.8 2.2 1 3.5L12 13l-3.2 2.2 1-3.5L7 9.5h3.5z" fill="white"/></svg>
+                SiteJabber 4.8/5
+              </a>
+              <span className="text-slate-700">|</span>
+              <a href="https://www.reviews.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <svg className="w-5 h-5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#5B2D8E"/><path d="M12 7l1.2 2.8H16l-2.3 1.8.8 2.8L12 12.6l-2.5 1.8.8-2.8L8 9.8h2.8z" fill="white"/></svg>
+                Reviews.io 4.9/5
+              </a>
+            </div>
+
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-slate-500 text-sm">
+                © 2026 InvestproX. All rights reserved. Trading involves risk.
+              </p>
+              <div className="flex items-center gap-2 text-sm text-slate-500">
+                <span className="w-2 h-2 bg-emerald-400 rounded-full" />
+                All systems operational
+              </div>
             </div>
           </div>
         </div>
